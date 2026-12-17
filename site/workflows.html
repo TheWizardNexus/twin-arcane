@@ -31,7 +31,7 @@
 
   <main class="shell">
     <p class="eyebrow">Developer Workflows</p>
-    <h1>Built for <code>1.0.3</code> today. <span>Ready for <code>1.1+</code> tomorrow.</span></h1>
+    <h1>Built for <code>arcane-os@1.1.0</code>. <span>Adaptive to every SDK version.</span></h1>
     <p class="lead">
       <code>twin-arcane</code> enforces Arcane OS SDK's real boundaries — single-codebase browser/desktop/Android apps,
       plain JavaScript &amp; web standards, explicit dry-run gating, and honest separation between shipped contracts and
@@ -57,41 +57,41 @@
       </div>
     </div>
 
-    <h2 id="upcoming">2. Forward-Compatible Upcoming SDK 1.1+ Integrations</h2>
+    <h2 id="upcoming">2. Arcane OS SDK <code>1.1.0</code> Ecosystem Integrations</h2>
     <div class="callout callout-gold">
-      <strong>Honest Contract Status:</strong> <code>twin-arcane</code> dynamically checks your installed
-      <code>arcane-os/package.json</code> <code>exports</code>. Planned SDK extensions below are transparently tagged
-      <code>planned_not_in_installed_sdk</code> until they land in your installed SDK version, and flip automatically to
-      <code>available</code> the moment you upgrade!
+      <strong>Dynamic Version Awareness:</strong> <code>twin-arcane</code> dynamically checks your workspace's installed
+      <code>arcane-os/package.json</code> <code>exports</code>. Workspaces on <code>arcane-os@1.1.0+</code> report all
+      9 new exports as <code>available</code>, while older <code>1.0.x</code> workspaces transparently show which exports
+      require upgrading to <code>1.1.0</code>.
     </div>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Phase</th>
-            <th>Planned SDK Exports</th>
-            <th>How <code>twin-arcane</code> Helps Today</th>
+            <th>Capability</th>
+            <th>SDK 1.1.0 Exports</th>
+            <th>How <code>twin-arcane</code> Helps</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><span class="tag tag-gold">Phase 1</span><br/>Roshi AI Plane</td>
+            <td><span class="tag tag-ok">Shipped 1.1.0</span><br/>Roshi AI Plane</td>
             <td><code>arcane-os/ai/roshi-models</code><br/><code>arcane-os/ai/roshi-speech</code></td>
-            <td>Probes live <code>https://roshi.models.local</code> &amp; <code>https://roshi.speech.local</code> (or clinic/home LAN URLs), checks Browser PWA <code>OPTIONS</code> CORS preflight readiness, and documents exact live API alignment (<code>POST /api/v1/tasks/ensure</code>, <code>POST /api/v1/models/start</code>, <code>POST /api/v1/leases</code>, <code>POST /v1/audio/speech</code>).</td>
+            <td>Probes live <code>https://roshi.models.local</code> &amp; <code>https://roshi.speech.local</code> (or clinic/home LAN URLs), checks Browser PWA <code>OPTIONS</code> CORS preflight readiness, and generates <code>createRoshiModelsProvider</code> / <code>createRoshiSpeechProvider</code> recipes with exact live API alignment (<code>POST /api/v1/tasks/ensure</code>, <code>POST /api/v1/models/start</code>, <code>POST /api/v1/leases</code>, <code>POST /v1/audio/speech</code>).</td>
           </tr>
           <tr>
-            <td><span class="tag tag-gold">Phase 2</span><br/><code>agy acp</code> Desktop</td>
+            <td><span class="tag tag-ok">Shipped 1.1.0</span><br/><code>agy acp</code> Desktop</td>
             <td><code>arcane-os/antigravity/acp</code><br/><code>arcane-os/core/antigravity</code><br/><code>arcane-os/ai/antigravity-cli</code></td>
-            <td>Read-only PATH check for user-installed <code>agy</code> (never bundled or downloaded — Google ToS compliant) plus safe model-only recipe scaffolding (shell &amp; filesystem tools off by default).</td>
+            <td>Read-only PATH check for user-installed <code>agy</code> (never bundled or downloaded — Google ToS compliant) plus safe <code>toolAccess: 'none'</code> model-only recipe scaffolding.</td>
           </tr>
           <tr>
-            <td><span class="tag tag-gold">Phase 3</span><br/>Bootstrap Ladder</td>
-            <td><code>arcane-os/core/roshi-bootstrap</code></td>
-            <td>Evaluates the exact 4-step user-consented onboarding ladder: (1) running Roshi daemons, (2) read-only native AI CLI presence (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>hermes</code>, <code>openclaw</code>) for <code>roshi-environment-mcp</code>-first handoff, (3) free Google Antigravity (<code>antigravity.google</code>) / direct CLI guidance, (4) Browser PWA copyable setup prompt.</td>
+            <td><span class="tag tag-ok">Shipped 1.1.0</span><br/>Bootstrap &amp; Actions</td>
+            <td><code>arcane-os/core/roshi-bootstrap</code><br/><code>arcane-os/core/roshi-bootstrap-service</code><br/><code>arcane-os/core/roshi-actions</code><br/><code>arcane-os/core/roshi-actions-service</code><br/><code>roshi-setup.html</code></td>
+            <td>Evaluates the 4-step user-consented onboarding ladder (running Roshi daemons, read-only native AI CLIs <code>agy</code>/<code>claude</code>/<code>codex</code>/<code>hermes</code>/<code>openclaw</code>, free Google Antigravity guidance, and Browser PWA copyable prompt) and generates <code>createRoshiBootstrapController</code> + <code>createRoshiActionClient</code> recipes.</td>
           </tr>
           <tr>
-            <td><span class="tag tag-ok">Shipped 1.0.3</span><br/>App-to-MCP</td>
+            <td><span class="tag tag-ok">Shipped 1.0.3+</span><br/>App-to-MCP</td>
             <td><code>arcane-os/mcp/stdio</code><br/><code>arcane-os/core/host</code></td>
             <td>Full FTS5 reference, <code>app-mcp-stdio</code> recipe generator, and <code>nativeResources</code> closure validation live today.</td>
           </tr>

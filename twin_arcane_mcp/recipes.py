@@ -82,21 +82,21 @@ RECIPES: dict[str, dict[str, Any]] = {
     },
     "roshi-ai-providers": {
         "title": "Roshi Model Manager + Roshi Speech Cross-Host AI Providers",
-        "sdk_status": "planned (upcoming SDK Phase 1 — verify export availability in installed SDK)",
-        "category": "Upcoming SDK 1.1+",
-        "description": "Cross-host arcane-ai-provider/2 adapters for https://roshi.models.local & https://roshi.speech.local (localhost + LAN Bearer auth, VRAM memory_plan, clean fallback).",
+        "sdk_status": "shipped (arcane-os@1.1.0+)",
+        "category": "Roshi AI Plane (1.1+)",
+        "description": "Cross-host arcane-ai-provider/2 adapters (`createRoshiModelsProvider` & `createRoshiSpeechProvider`) for https://roshi.models.local & https://roshi.speech.local (localhost + LAN failover, VRAM memory_plan, clean fallback).",
     },
     "antigravity-acp-provider": {
         "title": "Optional User-Installed `agy acp` Native Desktop LLM Provider",
-        "sdk_status": "planned (upcoming SDK Phase 2 — verify export availability in installed SDK)",
-        "category": "Upcoming SDK 1.1+",
-        "description": "ToS-compliant native desktop wrapper for user-installed `agy` CLI defaulting strictly to safe model/chat-only mode.",
+        "sdk_status": "shipped (arcane-os@1.1.0+)",
+        "category": "Roshi AI Plane (1.1+)",
+        "description": "ToS-compliant native desktop wrapper (`openAntigravityAcpSession` / `createAntigravityCliProvider`) for user-installed `agy` CLI defaulting strictly to `toolAccess: 'none'` model-only mode.",
     },
     "roshi-bootstrap-ladder": {
-        "title": "4-Step User-Consented Agent-Assisted Roshi MCP Bootstrap",
-        "sdk_status": "planned (upcoming SDK Phase 3 — verify export availability in installed SDK)",
-        "category": "Upcoming SDK 1.1+",
-        "description": "Cross-host onboarding helper adapting automatically between Native Desktop CLI handoff and Browser PWA copyable prompt.",
+        "title": "4-Step User-Consented Roshi MCP Bootstrap & Dry-Run Action Bridge",
+        "sdk_status": "shipped (arcane-os@1.1.0+)",
+        "category": "Roshi AI Plane (1.1+)",
+        "description": "Cross-host `createRoshiBootstrapController` + `createRoshiActionClient` + `roshi-setup.html` adapting between Native Desktop CLI handoff and Browser PWA copyable prompt.",
     },
 }
 
@@ -486,41 +486,38 @@ try {{
     elif key == "roshi-ai-providers":
         files = [
             {
-                "path": "modules/roshi-ai-setup.js (Upcoming SDK Phase 1 Contract)",
+                "path": "modules/roshi-ai-setup.js",
                 "language": "javascript",
-                "content": f"""// NOTE: Targets upcoming Arcane OS SDK Phase 1 exports:
-//   - arcane-os/ai/roshi-models  (browser-runtime/ai/roshi-models.mjs)
-//   - arcane-os/ai/roshi-speech  (browser-runtime/ai/roshi-speech.mjs)
-// Verify availability via `twin-arcane` `arcane_doctor` before deploying.
-
-import {{ createRoshiModelManagerProvider }} from 'arcane-os/ai/roshi-models';
+                "content": f"""// Shipped in arcane-os@1.1.0+:
+//   - arcane-os/ai/roshi-models (createRoshiModelsProvider)
+//   - arcane-os/ai/roshi-speech (createRoshiSpeechProvider)
+import {{ createRoshiModelsProvider }} from 'arcane-os/ai/roshi-models';
 import {{ createRoshiSpeechProvider }} from 'arcane-os/ai/roshi-speech';
 
 export function createRoshiProviders({{
   modelsBaseUrl = 'https://roshi.models.local',
   speechBaseUrl = 'https://roshi.speech.local',
+  lanUrl = '',
   lanBearerToken = '',
-  onMemoryPlan = null,
 }} = {{}}) {{
-  const llmProvider = createRoshiModelManagerProvider({{
-    baseUrl: modelsBaseUrl,
-    token: lanBearerToken || undefined,
-    owner: '{slug}',
-    purpose: '{title} local inference',
-    // Live Roshi Model Manager API alignment:
-    //   - POST /api/v1/tasks/ensure ({{task, owner, purpose, ...}})
-    //   - POST /api/v1/models/start for explicit model selection
-    //   - POST /api/v1/leases ({{action: 'acquire'|'renew'|'release', lease_id}})
-    onMemoryPlan(plan) {{
-      if (typeof onMemoryPlan === 'function') onMemoryPlan(plan);
-    }},
+  const endpoints = [modelsBaseUrl];
+  if (lanUrl) {{
+    endpoints.push({{
+      url: lanUrl,
+      token: lanBearerToken || undefined,
+      localOnly: false,
+      label: 'Private LAN GPU',
+    }});
+  }}
+
+  const llmProvider = createRoshiModelsProvider({{
+    appId: '{slug}',
+    endpoints,
   }});
 
   const ttsProvider = createRoshiSpeechProvider({{
     baseUrl: speechBaseUrl,
     token: lanBearerToken || undefined,
-    // Calls POST /v1/audio/speech returning audio Blob for AI.fetchTTS / SpeechPlayback
-    mode: 'audio-blob',
   }});
 
   return {{ llmProvider, ttsProvider }};
@@ -529,81 +526,80 @@ export function createRoshiProviders({{
             }
         ]
         notes = [
-            "UNPUBLISHED PREVIEW: `arcane-os/ai/roshi-models` and `arcane-os/ai/roshi-speech` are Phase 1 of the in-progress SDK upgrade.",
-            "Always release leases on `unload()` / window close via `POST /api/v1/leases` (`{action: 'release'}`).",
-            "Browser PWAs calling across origins require CORS `OPTIONS` support + trusted Roshi Root CA (or an opt-in Arcane Core proxy).",
-            "Never log or persist raw LAN Bearer tokens in diagnostics or exported snapshots.",
+            "Shipped in `arcane-os@1.1.0+`: task selections use `POST /api/v1/tasks/ensure`; explicit models use `POST /api/v1/models/start`.",
+            "Tight VRAM rejects `load()` with `ROSHI_INSUFFICIENT_VRAM` carrying the complete `memoryPlan` (`provider.lastMemoryPlan()`).",
+            "Leases renew and release via `POST /api/v1/leases` (`{action: 'renew'|'release'}`) on `unload()`, `dispose()`, and `pagehide`.",
+            "Browser PWAs require `security.connectOrigins` + CORS `OPTIONS` on target daemons + trusted local Root CA.",
         ]
 
     elif key == "antigravity-acp-provider":
         files = [
             {
-                "path": "modules/antigravity-cli-setup.js (Upcoming SDK Phase 2 Contract)",
+                "path": "modules/antigravity-cli-setup.js",
                 "language": "javascript",
-                "content": f"""// NOTE: Targets upcoming Arcane OS SDK Phase 2 exports (Native Desktop ONLY):
-//   - arcane-os/antigravity/acp   (Node Core)
-//   - arcane-os/core/antigravity  (Core service)
-//   - arcane-os/ai/antigravity-cli (Renderer arcane-ai-provider/2 adapter)
+                "content": f"""// Shipped in arcane-os@1.1.0+ (Native Desktop ONLY):
+//   - arcane-os/antigravity/acp   (openAntigravityAcpSession)
+//   - arcane-os/core/antigravity  (auto-registered lazily in Core)
+//   - arcane-os/ai/antigravity-cli (createAntigravityCliProvider)
 // STRICTLY USER-INSTALLED: Never bundle or auto-download `agy` (Google ToS compliance).
 
 import {{ getInstalledCoreClient }} from 'arcane-os/core/client';
 import {{ createAntigravityCliProvider }} from 'arcane-os/ai/antigravity-cli';
 
-export async function createOptionalAgyProvider() {{
+export function createOptionalAgyProvider() {{
   const core = getInstalledCoreClient();
   if (!core) {{
     return null; // Plain Browser PWA / Android — native desktop only
   }}
 
+  // Defaults strictly to model/chat-only mode (toolAccess: 'none' — fs & terminal disabled)
   return createAntigravityCliProvider({{
-    core,
-    appId: '{slug}',
-    // Safety lockout: default strictly to model/chat-only mode (shell & filesystem tools disabled)
-    allowHostTools: false,
+    id: '{slug}-antigravity-cli',
   }});
 }}
 """,
             }
         ]
         notes = [
-            "UNPUBLISHED PREVIEW: Phase 2 of the in-progress SDK upgrade.",
-            "Strictly Native Desktop only (Windows/macOS/Linux) — never available in Browser PWA or Android.",
-            "Uses the user's own already-installed `agy` CLI & quota; never bundles or redistributes `agy`.",
+            "Shipped in `arcane-os@1.1.0+` — Native Desktop only (Windows, macOS, Linux).",
+            "Defaults to `toolAccess: 'none'` (filesystem and terminal capabilities disabled) unless explicitly opted into `toolAccess: 'custom'` with a policy callback.",
+            "Uses the user's own already-installed `agy` CLI & Google AI quota; never bundles or redistributes `agy`.",
         ]
 
     elif key == "roshi-bootstrap-ladder":
         files = [
             {
-                "path": "modules/roshi-bootstrap-ui.js (Upcoming SDK Phase 3 Contract)",
+                "path": "modules/roshi-bootstrap-ui.js",
                 "language": "javascript",
-                "content": f"""// NOTE: Targets upcoming Arcane OS SDK Phase 3 export:
-//   - arcane-os/core/roshi-bootstrap (cross-host, uses getInstalledCoreClient())
-// 4-step user-consented onboarding ladder — NEVER silently invokes an AI CLI.
+                "content": f"""// Shipped in arcane-os@1.1.0+:
+//   - arcane-os/core/roshi-bootstrap (createRoshiBootstrapController)
+//   - arcane-os/core/roshi-actions   (createRoshiActionClient)
+//   - runtime/arcane/components/roshi-setup.html
+import {{ createRoshiBootstrapController }} from 'arcane-os/core/roshi-bootstrap';
+import {{ createRoshiActionClient }} from 'arcane-os/core/roshi-actions';
 
-import {{ inspectRoshiBootstrapState }} from 'arcane-os/core/roshi-bootstrap';
-
-export async function renderBootstrapGuidance(container) {{
-  const state = await inspectRoshiBootstrapState({{
-    appId: '{slug}',
-    modelsUrl: 'https://roshi.models.local',
-    speechUrl: 'https://roshi.speech.local',
-    envUrl: 'https://roshi.env.local',
+export function initRoshiOnboarding() {{
+  const bootstrap = createRoshiBootstrapController({{
+    appName: '{title}',
+    selectedMcps: [
+      'roshi-model-manager-mcp',
+      'roshi-speech-mcp',
+      'https://github.com/TheWizardNexus/twin-arcane',
+    ],
   }});
 
-  // Step 1: Already running -> offer direct connection
-  // Step 2: Native Desktop with detected AI CLI (agy/claude/codex/hermes/openclaw) -> explicit user-clicked handoff installing roshi-environment-mcp first
-  // Step 3: No AI CLI -> guide to free Google Antigravity (https://antigravity.google) or direct CLI snippet
-  // Step 4: Browser PWA -> copyable setup prompt + live "Test Connection" probe
-  container.textContent = JSON.stringify(state, null, 2);
-  return state;
+  // Generic dry-run-previewed MCP action client (previewAction -> confirmAction with single-use previewId)
+  const actions = createRoshiActionClient();
+
+  return {{ bootstrap, actions }};
 }}
 """,
             }
         ]
         notes = [
-            "UNPUBLISHED PREVIEW: Phase 3 of the in-progress SDK upgrade.",
-            "Always install `roshi-environment-mcp` first so it deterministically sets up Server Manager, Model Manager, Speech, certs, and venvs.",
-            "Use `twin-arcane`'s `inspect_ecosystem_readiness` tool today to test the exact same 4-step ladder live!",
+            "Shipped in `arcane-os@1.1.0+`: pair with the reusable `roshi-setup.html` component for complete 4-step user-consented UI.",
+            "`previewAction()` always forces `dry_run: true` and returns a single-use `previewId`; `confirmAction()` enforces deep payload equality (`ROSHI_PREVIEW_MISMATCH`).",
+            "Always installs `RIAEvangelist/roshi-environment-mcp` first so it deterministically sets up Server Manager, Model Manager, Speech, certs, and venvs.",
         ]
 
     return {

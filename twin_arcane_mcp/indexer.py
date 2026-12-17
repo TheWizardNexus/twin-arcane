@@ -32,7 +32,7 @@ from .config import TwinArcaneConfig, ensure_private_dir
 UPCOMING_SDK_CAPABILITIES: list[dict[str, Any]] = [
     {
         "id": "roshi-models",
-        "phase": "Phase 1",
+        "phase": "Shipped (1.1.0+)",
         "title": "Roshi Model Manager Cross-Host AI Provider",
         "expected_exports": ["./ai/roshi-models"],
         "planned_file": "browser-runtime/ai/roshi-models.mjs",
@@ -47,7 +47,7 @@ UPCOMING_SDK_CAPABILITIES: list[dict[str, Any]] = [
     },
     {
         "id": "roshi-speech",
-        "phase": "Phase 1",
+        "phase": "Shipped (1.1.0+)",
         "title": "Roshi Speech Cross-Host TTS Provider",
         "expected_exports": ["./ai/roshi-speech"],
         "planned_file": "browser-runtime/ai/roshi-speech.mjs",
@@ -61,7 +61,7 @@ UPCOMING_SDK_CAPABILITIES: list[dict[str, Any]] = [
     },
     {
         "id": "antigravity-acp",
-        "phase": "Phase 2",
+        "phase": "Shipped (1.1.0+)",
         "title": "Optional User-Installed agy CLI (agy acp) Native Desktop Provider",
         "expected_exports": ["./antigravity/acp", "./core/antigravity", "./ai/antigravity-cli"],
         "planned_file": "src/antigravity/acp.mjs",
@@ -75,17 +75,21 @@ UPCOMING_SDK_CAPABILITIES: list[dict[str, Any]] = [
     },
     {
         "id": "roshi-bootstrap",
-        "phase": "Phase 3",
-        "title": "Cross-Host Agent-Assisted Roshi MCP Bootstrap Helper",
-        "expected_exports": ["./core/roshi-bootstrap", "./core/roshi-bootstrap-service"],
+        "phase": "Shipped (1.1.0+)",
+        "title": "Cross-Host Agent-Assisted Roshi MCP Bootstrap & Action Bridge",
+        "expected_exports": [
+            "./core/roshi-bootstrap",
+            "./core/roshi-bootstrap-service",
+            "./core/roshi-actions",
+            "./core/roshi-actions-service",
+        ],
         "planned_file": "browser-runtime/core/roshi-bootstrap.mjs",
-        "protocol": "arcane-os/core/client (getInstalledCoreClient / subscribeCoreClient)",
+        "protocol": "arcane-os/core/client + roshi-setup.html",
         "availability": "cross-host (Native Desktop CLI handoff + Browser PWA copyable prompt)",
         "summary": (
-            "4-step user-consented onboarding ladder (never silently invokes an agent): (1) probe running Roshi daemons, "
-            "(2) detect native AI CLIs (agy, claude, codex, hermes, openclaw) for one-click roshi-environment-mcp bootstrap, "
-            "(3) guide newcomers to free Google Antigravity (antigravity.google) or direct CLI fallback, "
-            "(4) offer Browser PWA copyable setup prompt + live connection probe."
+            "Shipped in arcane-os@1.1.0: 4-step user-consented onboarding ladder (`createRoshiBootstrapController` + "
+            "`roshi-setup.html`) plus permission-gated dry-run action bridge (`createRoshiActionClient` with single-use "
+            "`previewId` confirmation and `ROSHI_POLICY_LOCKED` / `ROSHI_PREVIEW_MISMATCH` enforcement)."
         ),
     },
     {

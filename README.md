@@ -22,7 +22,7 @@
 <p>
   <img src="https://img.shields.io/badge/version-0.1.0-f2c782" alt="Version" />
   <img src="https://img.shields.io/badge/python-%3E%3D3.10-6ddeff" alt="Python >= 3.10" />
-  <img src="https://img.shields.io/badge/Arcane%20OS%20SDK-1.0.3%2B%20%26%201.1%20Ready-b794ff" alt="Arcane OS SDK" />
+  <img src="https://img.shields.io/badge/Arcane%20OS%20SDK-1.1.0%2B%20Full%20Support-b794ff" alt="Arcane OS SDK" />
   <img src="https://img.shields.io/badge/AI%20Hosts-Hermes%20%7C%20Antigravity%20%7C%20Codex%20%7C%20Claude%20%7C%20VS%20Code-95b8ff" alt="AI Hosts" />
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-334155" alt="Platforms" />
   <img src="https://img.shields.io/badge/license-MIT-6becbe" alt="MIT License" />
@@ -43,7 +43,7 @@
 
 ## Why `twin-arcane` Makes Arcane OS Development Easier
 
-The [Arcane OS SDK](https://github.com/TheWizardNexus/arcane-os-sdk) ships **334+ public API members**, **95+ runtime modules**, **41+ reusable HTML components**, **14+ shared entities**, **8 JSON schemas**, and a strict cross-host toolchain contract spanning Browser PWAs, Portable payloads, Windows x64, Linux x64/ARM64, and Android ARM64.
+The [Arcane OS SDK](https://github.com/TheWizardNexus/arcane-os-sdk) (`1.1.0`) ships **370+ public API members** across **82 entrypoints**, **95+ runtime modules**, **42 reusable HTML components** (including `roshi-setup.html`), **14 shared entities**, **8 JSON schemas**, and a strict cross-host toolchain contract spanning Browser PWAs, Portable payloads, Windows x64, Linux x64/ARM64, and Android ARM64.
 
 Without a dedicated local MCP, developers and AI assistants frequently guess import paths, copy retired `arcane/*` aliases, miss schema-2 fields, or accidentally trigger heavy tests/builds. **`twin-arcane`** eliminates that friction:
 
@@ -51,11 +51,11 @@ Without a dedicated local MCP, developers and AI assistants frequently guess imp
 - **Zero-Mutation Schema-2 & Contract Auditor**: Instantly validates `arcane-app.json` (schema-2), `arcane-packager.json` direct `/node_modules/arcane-os/*` browser routes, retired `legacyAppPaths`, banned `file:` SDK symlinks, plain-JS / `ThemeBootstrap.js` adoption, `OPENAI -> TWIN` preference tuple migration, and `arcane-os/mcp/stdio` `package.nativeResources` closures.
 - **Canonical Plain-JS Recipe Forge (12 Templates)**: Generates copy-ready plain-JavaScript & JSON starters following Arcane OS SDK rules (`ThemeBootstrap.js`, direct `arcane-os/*` imports, zero TypeScript/TSX) — from TWiN Cloud streaming chat and Kokoro/Whisper browser speech to bidirectional `arcane-os/mcp/stdio` servers and forward-compatible previews for upcoming SDK 1.1+ providers.
 - **Dry-Run-Safe Pinned `arcane` CLI Runner**: Resolves the workspace's exact pinned `node_modules/arcane-os/bin/arcane.mjs` (never an ambiguous global install), parses `--output json|ndjson`, and defaults strictly to `dry_run=True` so tests, packaging, and native builds never run implicitly.
-- **Forward-Compatible with Upcoming Arcane OS SDK 1.1+ Integrations**: Honestly tracks installed vs. planned exports and probes live readiness for:
-  1. **Roshi Local AI Plane (`arcane-os/ai/roshi-models` & `arcane-os/ai/roshi-speech`)** — cross-host `arcane-ai-provider/2` over `https://roshi.models.local` and `https://roshi.speech.local` (plus clinic/home LAN Bearer URLs), collaborative VRAM leasing (`POST /api/v1/tasks/ensure`, `POST /api/v1/leases`), and Browser PWA CORS preflight checks.
-  2. **Optional User-Installed `agy CLI` (`agy acp`) Native Desktop Provider** — read-only PATH detection (`arcane-os/antigravity/acp`, `arcane-os/core/antigravity`, `arcane-os/ai/antigravity-cli`), ToS-compliant (never bundled), defaulting strictly to safe model-only mode.
-  3. **4-Step User-Consented Agent-Assisted Roshi MCP Bootstrap** — live evaluation of the cross-host onboarding ladder adapting automatically between Native Desktop CLI handoff (`agy`, `claude`, `codex`, `hermes`, `openclaw`) and Browser PWA copyable prompts.
-  4. **Shipped `arcane-os/mcp/stdio` + `sharedHost` Synergy** — audit and scaffold packaged Arcane apps that expose themselves as zero-Python MCP servers back to any AI host.
+- **Full Support for Arcane OS SDK `1.1.0` Ecosystem Integrations**: Dynamically detects installed exports and probes live readiness for:
+  1. **Roshi Local AI Plane (`arcane-os/ai/roshi-models` & `arcane-os/ai/roshi-speech`)** — cross-host `arcane-ai-provider/2` (`createRoshiModelsProvider` & `createRoshiSpeechProvider`) over `https://roshi.models.local` and `https://roshi.speech.local` (plus clinic/home LAN failover), collaborative VRAM leasing (`POST /api/v1/tasks/ensure`, `POST /api/v1/leases`), and Browser PWA CORS preflight checks.
+  2. **Optional User-Installed `agy CLI` (`agy acp`) Native Desktop Provider** — read-only PATH detection (`arcane-os/antigravity/acp`, `arcane-os/core/antigravity`, `arcane-os/ai/antigravity-cli`), ToS-compliant (never bundled), defaulting strictly to `toolAccess: 'none'` model-only mode.
+  3. **4-Step User-Consented Roshi MCP Bootstrap & Dry-Run Action Bridge** — `arcane-os/core/roshi-bootstrap`, `arcane-os/core/roshi-actions`, and `roshi-setup.html` adapting automatically between Native Desktop CLI handoff (`agy`, `claude`, `codex`, `hermes`, `openclaw`) and Browser PWA copyable prompts.
+  4. **Bidirectional `arcane-os/mcp/stdio` + `sharedHost` Synergy** — audit and scaffold packaged Arcane apps that expose themselves as zero-Python MCP servers back to any AI host.
 
 <p align="center">
   <img src="assets/twin-arcane-workflow-banner.png" alt="TWiN Arcane MCP connecting Hermes, Antigravity, Codex, Claude Code, and VS Code to Arcane OS Browser, Desktop, Android, and Roshi AI targets" width="100%" />
