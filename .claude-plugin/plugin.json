@@ -1,0 +1,11 @@
+{
+  "name": "twin-arcane",
+  "description": "TWiN Arcane OS SDK MCP — 100% local-first Arcane OS SDK FTS5 reference, schema-2 project validator, plain-JS recipe forge, safe CLI runner, and Roshi AI / agy acp readiness.",
+  "version": "0.1.0",
+  "author": {
+    "name": "The Wizard Nexus (TWiN)"
+  },
+  "homepage": "https://thewizardnexus.github.io/twin-arcane/",
+  "repository": "https://github.com/TheWizardNexus/twin-arcane",
+  "mcpServers": "./mcp.json"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "twin-arcane",
+  "displayName": "TWiN Arcane OS SDK MCP",
+  "version": "0.1.0",
+  "description": "100% local-first Arcane OS SDK MCP server, CLI, and Cosmic Studio.",
+  "author": "The Wizard Nexus (TWiN)",
+  "homepage": "https://thewizardnexus.github.io/twin-arcane/",
+  "repository": "https://github.com/TheWizardNexus/twin-arcane"
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#020610" />
+  <title>Setup &amp; AI Hosts — TWiN Arcane OS SDK MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+  <div class="space-haze" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="TWiN Arcane Sigil" />
+        <span><strong>TWiN Arcane</strong><small>Arcane OS SDK MCP</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="tools.html">MCP Tools &amp; CLI</a>
+        <a href="workflows.html">Workflows &amp; 1.1+</a>
+        <a class="active" href="setup.html">Setup &amp; AI Hosts</a>
+        <a class="repo-pill" href="https://github.com/TheWizardNexus/twin-arcane" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <p class="eyebrow">Multi-AI Host Setup &amp; Local Studio</p>
+    <h1>Zero Vendor Lock-In. <span>Works Everywhere.</span></h1>
+    <p class="lead">
+      <strong>Hermes</strong>, <strong>OpenClaw</strong>, <strong>Goose</strong>, <strong>Cline</strong>,
+      <strong>Continue</strong>, <strong>VS Code / GitHub Copilot</strong>, <strong>Antigravity</strong>,
+      <strong>Codex</strong>, and <strong>Claude Code</strong> are all first-class hosts via standard MCP stdio,
+      standalone CLI, and local HTTP REST API.
+    </p>
+
+    <h2>1. Clone Once (Windows, macOS, Linux)</h2>
+    <pre><code>git clone https://github.com/TheWizardNexus/twin-arcane.git
+cd twin-arcane</code></pre>
+    <p class="lead" style="font-size:0.95rem;">
+      <code>bootstrap_mcp.py</code> uses Python stdlib only on first launch: it creates an isolated venv in
+      <code>~/.cache/twin-arcane/venv</code>, installs <code>mcp</code> and <code>httpx</code>, stamps a branded
+      process executable (<code>twin-arcane</code>), and launches the MCP stdio server cleanly.
+    </p>
+
+    <h2>2. Connect Your AI Host</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="kicker">Hermes / OpenClaw / Goose</span>
+        <h3>Open-Source Local AI Agents</h3>
+        <pre><code># ~/.hermes/config.yaml
+mcp_servers:
+  twin-arcane:
+    command: python
+    args: ["/path/to/twin-arcane/bootstrap_mcp.py"]</code></pre>
+      </div>
+      <div class="card">
+        <span class="kicker">Antigravity</span>
+        <h3>Auto-Discovered Plugin</h3>
+        <p>Place or install <code>twin-arcane</code> under <code>~/.gemini/config/plugins/twin-arcane/</code>. Antigravity auto-loads <code>plugin.json</code>, <code>.mcp.json</code>, <code>skills/twin-arcane/SKILL.md</code>, and <code>rules/AGENTS.md</code>.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">OpenAI Codex CLI</span>
+        <h3><code>~/.codex/config.toml</code></h3>
+        <pre><code>[mcp_servers.twin-arcane]
+command = "python"
+args = ["/path/to/twin-arcane/bootstrap_mcp.py"]</code></pre>
+      </div>
+      <div class="card">
+        <span class="kicker">Claude Code / VS Code / Cline</span>
+        <h3>Standard MCP JSON</h3>
+        <pre><code>{
+  "mcpServers": {
+    "twin-arcane": {
+      "command": "python",
+      "args": ["/path/to/twin-arcane/bootstrap_mcp.py"]
+    }
+  }
+}</code></pre>
+      </div>
+    </div>
+
+    <h2>3. Cosmic Studio (`https://twin.arcane.local/`) &amp; Opt-In LAN Sharing</h2>
+    <div class="callout">
+      <strong>Local-Only by Default, On-Demand Always:</strong> <code>twin-arcane</code> starts strictly on-demand
+      (<code>auto_start=False</code>, 0 MB idle RAM) and binds to <code>127.0.0.1:8820</code> behind
+      <code>roshi-server-manager-mcp</code> at <code>https://twin.arcane.local/</code>.
+    </div>
+    <ul>
+      <li><strong>Studio Layout Controls</strong>: Drag splitters to resize navigation and inspector rails (persisted in <code>localStorage</code>), collapse rails independently, press <code>T</code> for Theater Mode, or <code>F</code> for Immersive Fullscreen Mode.</li>
+      <li><strong>Opt-In Intranet (LAN) Access</strong>: Run <code>python run_cli.py hosting enable-intranet</code> (or toggle inside the Studio) to require mandatory Bearer token auth and display an offline pairing QR code with single-label mDNS (<code>http://&lt;machine&gt;-twin-arcane.local/</code>) and <code>HttpOnly</code> session cookies.</li>
+      <li><strong>Unified OS-Native Storage</strong>: State, workspaces, and <code>vault/arcane_index.db</code> live under <code>%LOCALAPPDATA%\TWiN\Roshi-MCP\twin-arcane\</code> (Windows), <code>~/Library/Application Support/TWiN/Roshi-MCP/twin-arcane/</code> (macOS), or <code>~/.local/share/TWiN/Roshi-MCP/twin-arcane/</code> (Linux) — overridable via <code>TWIN_ARCANE_HOME</code> or <code>TWIN_ROSHI_HOME</code>.</li>
+    </ul>
+
+    <footer class="site-footer">
+      <div><strong>TWiN Arcane</strong> · Local-First Arcane OS SDK MCP</div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="tools.html">MCP Tools &amp; CLI</a>
+        <a href="workflows.html">Workflows &amp; 1.1+</a>
+        <a href="https://github.com/TheWizardNexus/twin-arcane" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "twin-arcane",
+  "displayName": "TWiN Arcane OS SDK MCP",
+  "version": "0.1.0",
+  "description": "100% local-first MCP server, CLI, and Cosmic Studio for Arcane OS SDK development — dynamic SQLite FTS5 SDK reference search, schema-2 project & import-map auditing, canonical plain-JS recipe forge, safe dry-run CLI toolchain runner, and live Roshi AI / agy acp / 4-step bootstrap readiness.",
+  "author": {
+    "name": "The Wizard Nexus (TWiN)",
+    "url": "https://github.com/TheWizardNexus"
+  },
+  "homepage": "https://thewizardnexus.github.io/twin-arcane/",
+  "repository": "https://github.com/TheWizardNexus/twin-arcane",
+  "logo": "assets/logo.png",
+  "daemon": {
+    "port": 8820,
+    "hostname": "twin.arcane.local",
+    "health_path": "/api/v1/health",
+    "args": [
+      "-m",
+      "twin_arcane_mcp.cli",
+      "hosting",
+      "serve",
+      "--port",
+      "8820"
+    ]
+  },
+  "suggestedPrompts": [
+    "Run arcane_doctor on my Arcane OS workspace and verify SDK version, schema-2 descriptor, and Roshi AI readiness",
+    "Search the Arcane OS SDK for PersistentAIChatSession, SpeechPlayback, or arcane-os/mcp/stdio contracts",
+    "Validate my Arcane OS project for direct /node_modules/arcane-os/* routes, retired legacyAppPaths, and ThemeBootstrap.js usage",
+    "Generate a canonical plain-JS recipe for an Arcane app exposing an MCP STDIO server or preparing for upcoming Roshi AI providers",
+    "Open the TWiN Arcane Cosmic Studio dashboard at https://twin.arcane.local/"
+  ]
+}

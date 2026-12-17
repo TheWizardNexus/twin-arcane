@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#020610" />
+  <title>Workflows &amp; SDK 1.1+ Readiness — TWiN Arcane OS SDK MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+  <div class="space-haze" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="TWiN Arcane Sigil" />
+        <span><strong>TWiN Arcane</strong><small>Arcane OS SDK MCP</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="tools.html">MCP Tools &amp; CLI</a>
+        <a class="active" href="workflows.html">Workflows &amp; 1.1+</a>
+        <a href="setup.html">Setup &amp; AI Hosts</a>
+        <a class="repo-pill" href="https://github.com/TheWizardNexus/twin-arcane" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <p class="eyebrow">Developer Workflows</p>
+    <h1>Built for <code>1.0.3</code> today. <span>Ready for <code>1.1+</code> tomorrow.</span></h1>
+    <p class="lead">
+      <code>twin-arcane</code> enforces Arcane OS SDK's real boundaries — single-codebase browser/desktop/Android apps,
+      plain JavaScript &amp; web standards, explicit dry-run gating, and honest separation between shipped contracts and
+      upcoming SDK extensions.
+    </p>
+
+    <h2 id="validation">1. External vs. Integrated Workspace Hygiene</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="kicker">External App Repositories</span>
+        <h3>Direct <code>/node_modules/arcane-os/*</code></h3>
+        <p>Verifies <code>arcane-os</code> lives in runtime <code>dependencies</code> (never <code>file:</code> symlinks), commits <code>package-lock.json</code>, removes retired <code>legacyAppPaths</code>, and uses <code>arcane-os/modules/*</code> &amp; <code>arcane-os/entities/*</code>.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Integrated Arcane OS Checkout</span>
+        <h3>Explicit Scope Separation</h3>
+        <p>Detects integrated <code>Arcane OS</code> checkouts and routes CLI previews cleanly through source <code>bin/arcane.mjs</code> without adding an npm self-dependency or running unintended all-app loops.</p>
+      </div>
+      <div class="card">
+        <span class="kicker">Bidirectional MCP (Shipped in 1.0.3)</span>
+        <h3><code>arcane-os/mcp/stdio</code> + <code>sharedHost</code></h3>
+        <p>Audits <code>package.nativeResources.include</code> when <code>native/*mcp*.mjs</code> exists and scaffolds zero-Python MCP entrypoints launched via <code>ArcaneCore.exe --arcane-app-entry</code>.</p>
+      </div>
+    </div>
+
+    <h2 id="upcoming">2. Forward-Compatible Upcoming SDK 1.1+ Integrations</h2>
+    <div class="callout callout-gold">
+      <strong>Honest Contract Status:</strong> <code>twin-arcane</code> dynamically checks your installed
+      <code>arcane-os/package.json</code> <code>exports</code>. Planned SDK extensions below are transparently tagged
+      <code>planned_not_in_installed_sdk</code> until they land in your installed SDK version, and flip automatically to
+      <code>available</code> the moment you upgrade!
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th>Planned SDK Exports</th>
+            <th>How <code>twin-arcane</code> Helps Today</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-gold">Phase 1</span><br/>Roshi AI Plane</td>
+            <td><code>arcane-os/ai/roshi-models</code><br/><code>arcane-os/ai/roshi-speech</code></td>
+            <td>Probes live <code>https://roshi.models.local</code> &amp; <code>https://roshi.speech.local</code> (or clinic/home LAN URLs), checks Browser PWA <code>OPTIONS</code> CORS preflight readiness, and documents exact live API alignment (<code>POST /api/v1/tasks/ensure</code>, <code>POST /api/v1/models/start</code>, <code>POST /api/v1/leases</code>, <code>POST /v1/audio/speech</code>).</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-gold">Phase 2</span><br/><code>agy acp</code> Desktop</td>
+            <td><code>arcane-os/antigravity/acp</code><br/><code>arcane-os/core/antigravity</code><br/><code>arcane-os/ai/antigravity-cli</code></td>
+            <td>Read-only PATH check for user-installed <code>agy</code> (never bundled or downloaded — Google ToS compliant) plus safe model-only recipe scaffolding (shell &amp; filesystem tools off by default).</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-gold">Phase 3</span><br/>Bootstrap Ladder</td>
+            <td><code>arcane-os/core/roshi-bootstrap</code></td>
+            <td>Evaluates the exact 4-step user-consented onboarding ladder: (1) running Roshi daemons, (2) read-only native AI CLI presence (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>hermes</code>, <code>openclaw</code>) for <code>roshi-environment-mcp</code>-first handoff, (3) free Google Antigravity (<code>antigravity.google</code>) / direct CLI guidance, (4) Browser PWA copyable setup prompt.</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-ok">Shipped 1.0.3</span><br/>App-to-MCP</td>
+            <td><code>arcane-os/mcp/stdio</code><br/><code>arcane-os/core/host</code></td>
+            <td>Full FTS5 reference, <code>app-mcp-stdio</code> recipe generator, and <code>nativeResources</code> closure validation live today.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="site-footer">
+      <div><strong>TWiN Arcane</strong> · Local-First Arcane OS SDK MCP</div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="tools.html">MCP Tools &amp; CLI</a>
+        <a href="setup.html">Setup &amp; AI Hosts</a>
+        <a href="https://github.com/TheWizardNexus/twin-arcane" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

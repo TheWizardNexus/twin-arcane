@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#020610" />
+  <meta name="description" content="TWiN Arcane OS SDK MCP — 100% local-first Model Context Protocol server, CLI, and Cosmic Studio for Arcane OS SDK development." />
+  <title>TWiN Arcane — Arcane OS SDK MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+  <div class="space-haze" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="TWiN Arcane Sigil" />
+        <span><strong>TWiN Arcane</strong><small>Arcane OS SDK MCP</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a class="active" href="index.html">Overview</a>
+        <a href="tools.html">MCP Tools &amp; CLI</a>
+        <a href="workflows.html">Workflows &amp; 1.1+</a>
+        <a href="setup.html">Setup &amp; AI Hosts</a>
+        <a class="repo-pill" href="https://github.com/TheWizardNexus/twin-arcane" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <figure class="banner-frame">
+      <img src="assets/twin-arcane-header.png" alt="TWiN Arcane — Arcane OS SDK &amp; Toolchain Model Context Protocol by The Wizard Nexus" />
+    </figure>
+
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> TWiN MCP · v0.1.0 · Arcane OS SDK 1.0.3+ &amp; 1.1 Ready</p>
+    <h1>Work with Arcane OS SDK projects <span>without guesswork.</span></h1>
+    <p class="lead">
+      <strong>TWiN Arcane</strong> (<code>twin-arcane</code>) is a 100% local-first Model Context Protocol server,
+      standalone CLI, and Cosmic Studio built by <strong>The Wizard Nexus</strong>. It dynamically indexes your installed
+      <code>arcane-os</code> SDK into SQLite FTS5, audits schema-2 workspaces without touching files, generates canonical
+      plain-JS recipes, runs the workspace's pinned <code>arcane</code> CLI safely, and tracks live readiness for
+      upcoming Arcane OS SDK 1.1+ Roshi AI &amp; <code>agy acp</code> integrations.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="tools.html">Explore all 11 MCP tools →</a>
+      <a class="btn" href="workflows.html">See Arcane workflows &amp; 1.1+</a>
+      <a class="btn" href="setup.html">Connect Hermes, Antigravity &amp; more</a>
+      <a class="btn" href="https://github.com/TheWizardNexus/twin-arcane" target="_blank" rel="noopener">GitHub Repository ↗</a>
+    </div>
+
+    <div class="callout">
+      <strong>100% Local-First Software:</strong> Designed to be installed and run locally on <strong>your own machine,
+      device, or private LAN</strong> — never a cloud SaaS. Workspace registries, FTS5 indexes, and optional LAN tokens
+      stay strictly on hardware you control.
+    </div>
+
+    <h2>How <code>twin-arcane</code> Makes Arcane OS Development Easier</h2>
+    <div class="grid">
+      <a class="card" href="tools.html#fts5">
+        <span class="kicker">01 · Zero Hallucination</span>
+        <h3>Dynamic SQLite FTS5 SDK Index</h3>
+        <p>Indexes your exact installed <code>arcane-os</code> package — 334+ APIs, 95+ modules, 41+ HTML components, 14+ entities, 8 schemas, and full docs — so agents always cite real exports.</p>
+        <span class="more">Inspect search &amp; symbol tools →</span>
+      </a>
+      <a class="card" href="workflows.html#validation">
+        <span class="kicker">02 · Contract Hygiene</span>
+        <h3>Schema-2 &amp; Import-Map Auditor</h3>
+        <p>Catches retired <code>legacyAppPaths</code>, legacy <code>arcane/*</code> aliases, banned <code>file:</code> SDK symlinks, missing native icons, and missing <code>nativeResources</code> in seconds.</p>
+        <span class="more">See validation checks →</span>
+      </a>
+      <a class="card" href="workflows.html#upcoming">
+        <span class="kicker">03 · Future-Proof</span>
+        <h3>SDK 1.1+ Roshi AI &amp; <code>agy acp</code> Ready</h3>
+        <p>Probes live <code>roshi.models.local</code> &amp; <code>roshi.speech.local</code> health + PWA CORS, detects user AI CLIs read-only, and honestly distinguishes shipped vs. planned SDK exports.</p>
+        <span class="more">Explore 1.1+ readiness →</span>
+      </a>
+      <a class="card" href="setup.html">
+        <span class="kicker">04 · Zero Lock-In</span>
+        <h3>Every AI Host + Cosmic Studio</h3>
+        <p>First-class support for Hermes, OpenClaw, Goose, Cline, Antigravity, Codex, Claude Code, VS Code, CLI, and an on-demand <code>https://twin.arcane.local/</code> PWA Studio.</p>
+        <span class="more">Setup instructions →</span>
+      </a>
+    </div>
+
+    <h2>Quick Start (Windows, macOS &amp; Linux)</h2>
+    <pre><code>git clone https://github.com/TheWizardNexus/twin-arcane.git
+cd twin-arcane
+
+# Start MCP stdio server (zero-config isolated venv bootstrap)
+python bootstrap_mcp.py
+
+# Or use the standalone CLI immediately
+python run_cli.py doctor
+python run_cli.py index --force
+python run_cli.py search "PersistentAIChatSession"
+python run_cli.py dashboard   # opens https://twin.arcane.local/</code></pre>
+
+    <h2>Architecture at a Glance</h2>
+    <figure class="banner-frame">
+      <img src="assets/twin-arcane-workflow-banner.png" alt="TWiN Arcane MCP architecture linking multi-AI hosts, FTS5 vault, safe CLI, and Arcane OS targets" loading="lazy" />
+    </figure>
+
+    <footer class="site-footer">
+      <div>
+        <strong>TWiN Arcane</strong> (<code>twin-arcane</code>) · MIT License · The Wizard Nexus LLC
+        &nbsp;·&nbsp; <button class="motion-btn" type="button" data-motion-toggle>Pause starfield</button>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/TheWizardNexus/twin-arcane" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://thewizardnexus.github.io/arcane-os-sdk/" target="_blank" rel="noopener">Arcane OS SDK Docs</a>
+        <a href="https://github.com/TheWizardNexus/arcane-os-sdk" target="_blank" rel="noopener">Arcane OS SDK Repo</a>
+        <a href="https://www.thewizardnexus.com/" target="_blank" rel="noopener">TheWizardNexus.com</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

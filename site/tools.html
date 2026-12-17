@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#020610" />
+  <title>MCP Tools &amp; CLI — TWiN Arcane OS SDK MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+  <div class="space-haze" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="TWiN Arcane Sigil" />
+        <span><strong>TWiN Arcane</strong><small>Arcane OS SDK MCP</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a class="active" href="tools.html">MCP Tools &amp; CLI</a>
+        <a href="workflows.html">Workflows &amp; 1.1+</a>
+        <a href="setup.html">Setup &amp; AI Hosts</a>
+        <a class="repo-pill" href="https://github.com/TheWizardNexus/twin-arcane" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <p class="eyebrow">Tool &amp; CLI Reference</p>
+    <h1>11 MCP Tools, 2 Resources, <span>One Standalone CLI.</span></h1>
+    <p class="lead">
+      Every capability exposed over MCP stdio is also available from the cross-platform CLI (<code>twin-arcane</code> /
+      <code>python run_cli.py</code>) and the Cosmic Studio HTTP API at <code>https://twin.arcane.local/</code>.
+    </p>
+
+    <h2 id="fts5">MCP Tool Catalog</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Mode</th>
+            <th>What It Does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>arcane_doctor</code></td>
+            <td><span class="tag tag-ok">Read-Only</span></td>
+            <td>Audits Node.js (<code>&gt;=22.23.2</code>), installed <code>arcane-os</code> version &amp; exports, upcoming 1.1+ capability presence, FTS5 vault health, workspace profile, and live Roshi services.</td>
+          </tr>
+          <tr>
+            <td><code>manage_workspaces</code></td>
+            <td><span class="tag">State</span></td>
+            <td>Register, list, inspect, remove, or set default Arcane app repos, integrated <code>Arcane OS</code> checkouts, and <code>arcane-os-sdk</code> checkouts in local OS-native storage.</td>
+          </tr>
+          <tr>
+            <td><code>index_sdk_reference</code></td>
+            <td><span class="tag">Vault</span></td>
+            <td>Dynamically parses <code>package.json</code> exports, machine-readable inventories (<code>package-api.json</code>, <code>runtime-modules.json</code>, <code>runtime-components.json</code>, <code>runtime-entities.json</code>), JSON schemas, and <code>docs/**/*.md</code> into local SQLite FTS5.</td>
+          </tr>
+          <tr>
+            <td><code>search_sdk</code></td>
+            <td><span class="tag tag-ok">Read-Only</span></td>
+            <td>BM25-ranked FTS5 search filtered by <code>kind</code> (<code>all|api|module|component|entity|export|schema|doc|upcoming</code>) and <code>group</code>.</td>
+          </tr>
+          <tr>
+            <td><code>get_sdk_symbol</code></td>
+            <td><span class="tag tag-ok">Read-Only</span></td>
+            <td>Returns the complete, un-truncated signature, import path, methods/events/slots, JSON schema, or doc text for any matched symbol.</td>
+          </tr>
+          <tr>
+            <td><code>validate_arcane_project</code></td>
+            <td><span class="tag tag-ok">Read-Only</span></td>
+            <td>Zero-mutation audit checking schema-2 <code>arcane-app.json</code>, direct <code>/node_modules/arcane-os/*</code> routes, retired <code>legacyAppPaths</code>, banned <code>file:</code> deps, plain-JS &amp; <code>ThemeBootstrap.js</code>, <code>OPENAI→TWIN</code> migration, and <code>nativeResources</code>.</td>
+          </tr>
+          <tr>
+            <td><code>generate_arcane_recipe</code></td>
+            <td><span class="tag tag-ok">Read-Only</span></td>
+            <td>Generates 12 canonical plain-JavaScript &amp; JSON starters (<code>hello-app</code>, <code>twin-cloud-chat</code>, <code>browser-speech</code>, <code>browser-wasm-ai</code>, <code>text-only-ai</code>, <code>event-manager</code>, <code>mail-gateway</code>, <code>pwa-descriptor</code>, <code>app-mcp-stdio</code>, plus clearly marked 1.1+ previews).</td>
+          </tr>
+          <tr>
+            <td><code>run_arcane_cli</code></td>
+            <td><span class="tag tag-gold">Dry-Run First</span></td>
+            <td>Resolves the workspace's exact pinned <code>node_modules/arcane-os/bin/arcane.mjs</code> and runs/previews commands with <code>--output json</code>. Strictly defaults to <code>dry_run=True</code> so tests and builds never run implicitly.</td>
+          </tr>
+          <tr>
+            <td><code>inspect_ecosystem_readiness</code></td>
+            <td><span class="tag tag-ok">Read-Only</span></td>
+            <td>Probes <code>roshi.servers.local</code>, <code>roshi.env.local</code>, <code>roshi.models.local</code> (with Browser PWA CORS preflight), <code>roshi.speech.local</code>, <code>roshi.board.local</code>, read-only user AI CLIs (<code>agy</code>, <code>claude</code>, <code>codex</code>, <code>hermes</code>, <code>openclaw</code>), and the 4-step bootstrap ladder.</td>
+          </tr>
+          <tr>
+            <td><code>manage_hosting</code></td>
+            <td><span class="tag">Hosting</span></td>
+            <td>Manages <code>local_only</code> default vs. opt-in Bearer-authenticated <code>intranet</code> (LAN) hosting, token rotation, and daemon start/stop.</td>
+          </tr>
+          <tr>
+            <td><code>open_dashboard</code></td>
+            <td><span class="tag">Studio</span></td>
+            <td>Starts the on-demand Studio daemon (<code>auto_start=False</code>), checks HTTPS viability at <code>https://twin.arcane.local/</code>, and launches the chromeless desktop app window.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>MCP Resources</h2>
+    <ul>
+      <li><code>twin-arcane://status</code> — Live JSON summary of SDK health, FTS5 vault stats, and ecosystem readiness.</li>
+      <li><code>twin-arcane://recipes</code> — Complete catalog of available Arcane OS SDK plain-JS &amp; JSON recipes.</li>
+    </ul>
+
+    <h2>Standalone CLI Examples</h2>
+    <pre><code># Register your Arcane OS SDK checkout and an app workspace
+python run_cli.py workspaces register --path /path/to/arcane-os-sdk
+python run_cli.py workspaces register --path /path/to/my-arcane-app
+
+# Build the FTS5 index & search
+python run_cli.py index --force
+python run_cli.py search "ThemeBootstrap" --kind module
+python run_cli.py symbol "createMcpStdioServer"
+
+# Validate without modifying files
+python run_cli.py validate /path/to/my-arcane-app
+
+# Preview (default) vs execute the workspace's pinned arcane CLI
+python run_cli.py cli targets --workspace /path/to/my-arcane-app
+python run_cli.py cli targets --workspace /path/to/my-arcane-app --execute
+
+# Generate a recipe & inspect Roshi AI / 1.1+ readiness
+python run_cli.py recipe app-mcp-stdio --app my-arcane-app
+python run_cli.py readiness</code></pre>
+
+    <footer class="site-footer">
+      <div><strong>TWiN Arcane</strong> · Local-First Arcane OS SDK MCP</div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="workflows.html">Workflows &amp; 1.1+</a>
+        <a href="setup.html">Setup &amp; AI Hosts</a>
+        <a href="https://github.com/TheWizardNexus/twin-arcane" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

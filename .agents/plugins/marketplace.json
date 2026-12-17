@@ -1,0 +1,11 @@
+{
+  "plugins": [
+    {
+      "name": "twin-arcane",
+      "displayName": "TWiN Arcane OS SDK MCP",
+      "version": "0.1.0",
+      "repository": "https://github.com/TheWizardNexus/twin-arcane",
+      "homepage": "https://thewizardnexus.github.io/twin-arcane/"
+    }
+  ]
+}

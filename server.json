@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.TheWizardNexus/twin-arcane",
+  "title": "TWiN Arcane OS SDK MCP",
+  "description": "Local-first MCP server, CLI & Cosmic Studio for Arcane OS SDK development, FTS5 API search, schema-2 validation, plain-JS recipes, and Roshi AI readiness.",
+  "version": "0.1.0",
+  "websiteUrl": "https://thewizardnexus.github.io/twin-arcane/",
+  "repository": {
+    "url": "https://github.com/TheWizardNexus/twin-arcane",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "twin-arcane",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

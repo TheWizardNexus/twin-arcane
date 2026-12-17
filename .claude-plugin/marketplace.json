@@ -1,0 +1,14 @@
+{
+  "name": "twin-arcane",
+  "owner": {
+    "name": "The Wizard Nexus (TWiN)",
+    "url": "https://github.com/TheWizardNexus"
+  },
+  "plugins": [
+    {
+      "name": "twin-arcane",
+      "source": "./",
+      "description": "100% local-first Arcane OS SDK MCP server, CLI, and Cosmic Studio."
+    }
+  ]
+}
